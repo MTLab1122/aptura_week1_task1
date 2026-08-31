@@ -1,0 +1,45 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+
+interface Section {
+  id: string;
+  title: string;
+  alt?: boolean;
+}
+
+const sections: Section[] = [
+  { id: 'services', title: 'Services' },
+  { id: 'about', title: 'About', alt: true },
+  { id: 'portfolio', title: 'Portfolio' },
+  { id: 'contact', title: 'Contact', alt: true },
+];
+---
+
+<Layout title="Aptura Tech Solutions | Responsive Navbar" description="A fully responsive, accessible navigation bar built with Astro, Tailwind CSS, and TypeScript.">
+  <Navbar />
+
+  <main>
+    <section id="home" class="bg-gradient-to-b from-gray-50 to-white px-6 py-20 text-center">
+      <p class="mb-3 text-sm font-semibold uppercase tracking-wide text-brand">Batch 3 Internship &mdash; Week 1</p>
+      <h1 class="mx-auto max-w-2xl text-3xl font-bold text-gray-900 sm:text-4xl">Responsive Navbar, Built Right</h1>
+      <p class="mx-auto mt-4 max-w-lg text-gray-500">
+        Resize the window or open this on your phone: the menu collapses into an accessible
+        hamburger toggle below 768px, and every link is keyboard-navigable.
+      </p>
+    </section>
+
+    {sections.map((section) => (
+      <section id={section.id} class:list={{ 'bg-gray-50': section.alt }}>
+        <div class="mx-auto max-w-6xl px-6 py-16">
+          <h2 class="mb-2 text-2xl font-semibold text-gray-900">Section: {section.title}</h2>
+          <p class="text-gray-500">Placeholder content so the page has real scroll height to demonstrate sticky navbar behavior.</p>
+        </div>
+      </section>
+    ))}
+  </main>
+
+  <footer class="border-t border-gray-200 px-6 py-8 text-center text-sm text-gray-500">
+    &copy; 2026 Aptura Tech Solutions &mdash; Internship Demo Project
+  </footer>
+</Layout>
